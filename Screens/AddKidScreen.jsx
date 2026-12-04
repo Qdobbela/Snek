@@ -4,6 +4,7 @@ import { TextInput, Button, RadioButton } from 'react-native-paper';
 import { collection, addDoc } from "firebase/firestore"; 
 import { db } from "../firebaseConfig";
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
+import { parseBedrag } from "../utils/helpers";
 
 
 export default function AddKidScreen({navigation, route}, props){
@@ -34,7 +35,7 @@ export default function AddKidScreen({navigation, route}, props){
         <View style={styles.holder}>
           <TextInput style={styles.input} label="voornaam" onChangeText={(text) => setFname(text)}></TextInput>
           <TextInput style={styles.input} label="achternaam" onChangeText={(text) => setLname(text)}></TextInput>
-          <TextInput style={styles.input} keyboardType="numeric" returnKeyType="done" label="saldo" onChangeText={(text) => setSaldo(parseFloat(text))}></TextInput>
+          <TextInput style={styles.input} keyboardType="numeric" returnKeyType="done" label="saldo" onChangeText={(text) => setSaldo(parseBedrag(text) ?? 0)}></TextInput>
           <RadioButton.Group style={styles.radio} onValueChange={value => setTak(value)} value={tak} >
             <RadioButton.Item style={styles.radio} label="Bevers" value="Bevers"></RadioButton.Item>
             <RadioButton.Item style={styles.radio} label="Welpen" value="Welpen"></RadioButton.Item>
